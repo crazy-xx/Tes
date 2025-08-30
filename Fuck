@@ -1,0 +1,83 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = playerGui
+
+-- Background frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0.6, 0, 0.22, 0)  -- similar size to your example screenshot
+frame.Position = UDim2.new(0.2, 0, 0.35, 0)
+frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0) -- black box
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+
+-- Image (square logo on left side)
+local logo = Instance.new("ImageLabel")
+logo.Size = UDim2.new(0.25, 0, 0.9, 0) -- takes 25% width, almost full height
+logo.Position = UDim2.new(0.02, 0, 0.05, 0)
+logo.BackgroundTransparency = 1
+logo.Image = "rbxassetid://YOUR_IMAGE_ID" -- replace with your uploaded image asset id
+logo.Parent = frame
+
+-- Title text
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(0.7, 0, 0.3, 0)
+title.Position = UDim2.new(0.28, 0, 0.1, 0) -- shifted right (next to logo)
+title.BackgroundTransparency = 1
+title.Text = "Youtube: DenoScripts"
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.SourceSansBold
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = frame
+
+-- Progress bar background
+local barBG = Instance.new("Frame")
+barBG.Size = UDim2.new(0.65, 0, 0.15, 0)
+barBG.Position = UDim2.new(0.28, 0, 0.5, 0)
+barBG.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+barBG.BorderSizePixel = 0
+barBG.Parent = frame
+
+-- Progress bar fill
+local barFill = Instance.new("Frame")
+barFill.Size = UDim2.new(0, 0, 1, 0)
+barFill.BackgroundColor3 = Color3.fromRGB(120, 0, 255) -- purple bar
+barFill.BorderSizePixel = 0
+barFill.Parent = barBG
+
+-- Subtitle text
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.new(0.7, 0, 0.2, 0)
+subtitle.Position = UDim2.new(0.28, 0, 0.72, 0)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "Subscribe to DenoScripts"
+subtitle.TextScaled = true
+subtitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+subtitle.Font = Enum.Font.SourceSans
+subtitle.TextXAlignment = Enum.TextXAlignment.Left
+subtitle.Parent = frame
+
+-- Animate loading bar
+for i = 0, 100, 2 do
+	barFill.Size = UDim2.new(i/100, 0, 1, 0)
+	wait(0.05)
+end
+
+wait(1)
+
+-- Fade out
+for i = 1, 10 do
+	frame.BackgroundTransparency = i/10
+	title.TextTransparency = i/10
+	subtitle.TextTransparency = i/10
+	barBG.BackgroundTransparency = i/10
+	barFill.BackgroundTransparency = i/10
+	logo.ImageTransparency = i/10
+	wait(0.1)
+end
+
+screenGui:Destroy()
